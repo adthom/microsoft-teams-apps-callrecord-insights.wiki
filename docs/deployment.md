@@ -8,19 +8,19 @@ Follow the steps below to deploy the application:
 > [!WARNING]
 > This step is required if you want to make any customizations to the solution being deployed
   
-![](media/github-fork.png)
+![](docs/media/github-fork.png)
 
 ### Download the zip file containing the source and deployment scripts
 
 > [!NOTE]
 > If you performed the [step above](#fork-repo-optional), this should be done from your new repository
 
-![](media/github-download-code.png)
+![](docs/media/github-download-code.png)
 
 ### Unblock the zip file
 This is required to prevent issues with script ps1 script executions.
 
-![](media/unblock-file.png)
+![](docs/media/unblock-file.png)
 
 ### Extract the zip file
 The deployment script(s) will be executed from this directory. Make note of where this was stored.
@@ -142,7 +142,7 @@ If the output of `$HealthState` is healthy, then you will receive the following 
 ### Deployment Health Details
 `$HealthState` is the variable which will contain details regarding the health state of the deployment
 
-![](./media/deploy-ps1-health-state.png)
+![](docs/media/deploy-ps1-health-state.png)
 
 #### healthy
 This indicates if the deployment is overall healthy or unhealthy.
@@ -167,8 +167,8 @@ Lists all services above that were found to be unhealthy.
 From portal.azure.com, 
 Navigate to Resource Group -> Kusto Cluster -> Databases -> Database -> CosmosDB
 
-![](./media/data-explorer-portal-database.png)
-![](./media/data-explorer-portal-data-connections.png)
+![](docs/media/data-explorer-portal-database.png)
+![](docs/media/data-explorer-portal-data-connections.png)
 
 ### Check Subscription Status in Graph
-![](./media/graph-explorer-list-subscriptions.png)
+![](docs/media/graph-explorer-list-subscriptions.png)
