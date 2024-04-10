@@ -9,7 +9,7 @@ The Call Record Insights application requires the following steps to be complete
 - Teams Enabled Users to generate call records
 
 ## Deployment Client Requirements
-If using [deploy.ps1](../deploy/deploy.ps1), The workstation performing the deployment requires
+If using [deploy.ps1](../blob/main/deploy/deploy.ps1), The workstation performing the deployment requires
 
 - PowerShell 7.2 (or greater) or Windows PowerShell 5.1
 - Azure Cli 2.56.0 or greater
@@ -17,7 +17,7 @@ If using [deploy.ps1](../deploy/deploy.ps1), The workstation performing the depl
 ## Azure Service Requirements
 The following Azure Service components are required.
 
-They will be created automatically as part of the deployment, either via [PowerShell](../deploy/deploy.ps1) or [ARM](../deploy/resourcemanager/template.json))
+They will be created automatically as part of the deployment, either via [PowerShell](../blob/main/deploy/deploy.ps1) or [ARM](../blob/main/deploy/resourcemanager/template.json))
 
 - 1 Azure Function app
 - 1 Azure Storage Account
@@ -37,29 +37,29 @@ They will be created automatically as part of the deployment, either via [PowerS
 
 | **Account Needing Permissions** | **Role** | **Minimum Required Scope** | **Automated Assignment Source** | **Reason For Requirement** |  |
 |---|---|---|---|---|---|
-| Kusto Managed Identity | Cosmos DB Account Reader | Cosmos DB Account | [conﬁgureKusto.bicep](../deploy/bicep/configureKusto.bicep) | Conﬁguring Kusto Ingestion | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/data-explorer/ingest-data-cosmos-db-connection?tabs=arm&tabpanel_1_arm) |
-|  | Cosmos DB Data Reader | Cosmos DB "records" container | [conﬁgureKusto.bicep](../deploy/bicep/configureKusto.bicep) | Reading data from "records" to ingest | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/data-explorer/ingest-data-cosmos-db-connection?tabs=arm&tabpanel_1_arm) |
-| Function App Managed Identity | Storage Account Contributor | Storage Account | [conﬁgureKusto.bicep](../deploy/bicep/configureKusto.bicep) |  | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&connecting-to-host-storage-with-an-identity) |
-|  | Storage Account Queue Data Contributor | Storage Account | [deployFunction.bicep](../deploy/bicep/deployFunction.bicep) | Queue Trigger | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=queue&pivots=programming-language-csharp&tabpanel_1_queue) |
-|  | Storage Account Blob Data Owner | Storage Account | [deployFunction.bicep](../deploy/bicep/deployFunction.bicep) |  | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&connecting-to-host-storage-with-an-identity) |
-|  | Event Hubs Data Receiver | Event Hub | [deployFunction.bicep](../deploy/bicep/deployFunction.bicep) | Event Hubs Trigger | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&tabpanel_1_eventhubs) |
-|  | Key Vault Secrets Oﬃcer | Key Vault | [deployFunction.bicep](../deploy/bicep/deployFunction.bicep) | Function Secrets | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&connecting-to-host-storage-with-an-identity) |
-|  | Cosmos DB Data Contributor | Cosmos DB Database | [deployFunction.bicep](../deploy/bicep/deployFunction.bicep) | Read/Upsert Processed Data | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-setup-rbac#built-in-role-definitions) |
-|  | CallRecords.Read.All | Microsoft Graph (Tenant) | [deploy.ps1](../deploy/deploy.ps1) | Conﬁgure Subscription Retrieve Call Records | [<u>ref</u>](https://learn.microsoft.com/en-us/graph/permissions-reference#callrecordsreadall) |
-| Microsoft Graph Change Tracking Service Principal | Key Vault Secrets User | Graph Event Hub Connection String Secret | [deployFunction.bicep](../deploy/bicep/deployFunction.bicep) | Read Event Hub connection string for event publishing | [<u>ref</u>](https://learn.microsoft.com/en-us/graph/change-notifications-delivery-event-hubs#receiving-notifications) |
+| Kusto Managed Identity | Cosmos DB Account Reader | Cosmos DB Account | [conﬁgureKusto.bicep](../blob/main/deploy/bicep/configureKusto.bicep) | Conﬁguring Kusto Ingestion | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/data-explorer/ingest-data-cosmos-db-connection?tabs=arm&tabpanel_1_arm) |
+|  | Cosmos DB Data Reader | Cosmos DB "records" container | [conﬁgureKusto.bicep](../blob/main/deploy/bicep/configureKusto.bicep) | Reading data from "records" to ingest | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/data-explorer/ingest-data-cosmos-db-connection?tabs=arm&tabpanel_1_arm) |
+| Function App Managed Identity | Storage Account Contributor | Storage Account | [conﬁgureKusto.bicep](../blob/main/deploy/bicep/configureKusto.bicep) |  | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&connecting-to-host-storage-with-an-identity) |
+|  | Storage Account Queue Data Contributor | Storage Account | [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) | Queue Trigger | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=queue&pivots=programming-language-csharp&tabpanel_1_queue) |
+|  | Storage Account Blob Data Owner | Storage Account | [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) |  | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&connecting-to-host-storage-with-an-identity) |
+|  | Event Hubs Data Receiver | Event Hub | [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) | Event Hubs Trigger | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&tabpanel_1_eventhubs) |
+|  | Key Vault Secrets Oﬃcer | Key Vault | [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) | Function Secrets | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference?tabs=eventhubs&pivots=programming-language-csharp&connecting-to-host-storage-with-an-identity) |
+|  | Cosmos DB Data Contributor | Cosmos DB Database | [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) | Read/Upsert Processed Data | [<u>ref</u>](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-setup-rbac#built-in-role-definitions) |
+|  | CallRecords.Read.All | Microsoft Graph (Tenant) | [deploy.ps1](../blob/main/deploy/deploy.ps1) | Conﬁgure Subscription Retrieve Call Records | [<u>ref</u>](https://learn.microsoft.com/en-us/graph/permissions-reference#callrecordsreadall) |
+| Microsoft Graph Change Tracking Service Principal | Key Vault Secrets User | Graph Event Hub Connection String Secret | [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) | Read Event Hub connection string for event publishing | [<u>ref</u>](https://learn.microsoft.com/en-us/graph/change-notifications-delivery-event-hubs#receiving-notifications) |
 
 ### Deployment Permissions
 
-The recommendation is to grant all of these permissions to a single user account performing the deployment, and to use [deploy.ps1](../deploy/deploy.ps1)
+The recommendation is to grant all of these permissions to a single user account performing the deployment, and to use [deploy.ps1](../blob/main/deploy/deploy.ps1)
 
 > [!Note]
 > Regarding Multiple Administrator Deployment
 >
-> This can be done, however, this will result in errors on each run of [deploy.ps1](../deploy/deploy.ps1) where the running account does not have all permissions
-> - The parameters passed to [deploy.ps1](../deploy/deploy.ps1) **MUST** be the same for each run, regardless of the admin account
-> - When the [deploy.ps1](../deploy/deploy.ps1) script writes an error regarding checking permissions, then the current account does not have the required permissions to continue
+> This can be done, however, this will result in errors on each run of [deploy.ps1](../blob/main/deploy/deploy.ps1) where the running account does not have all permissions
+> - The parameters passed to [deploy.ps1](../blob/main/deploy/deploy.ps1) **MUST** be the same for each run, regardless of the admin account
+> - When the [deploy.ps1](../blob/main/deploy/deploy.ps1) script writes an error regarding checking permissions, then the current account does not have the required permissions to continue
 > - The step which failed will be noted as the last line before the error
-> - So long as the final run of the [deploy.ps1](../deploy/deploy.ps1) script results in no errors, then the application will have deployed successfully
+> - So long as the final run of the [deploy.ps1](../blob/main/deploy/deploy.ps1) script results in no errors, then the application will have deployed successfully
 
 #### Permissions Required for deploy.ps1
 
@@ -333,10 +333,10 @@ Below is a break down of each underlying Azure Cli command which is used in the 
 > Each role requires at least resource group level scoped assignment
 
 > [!Note]
-> These roles are required whether deploying via [deploy.ps1](../deploy/deploy.ps1) **OR** [ARM](../deploy/resourcemanager/template.json)
+> These roles are required whether deploying via [deploy.ps1](../blob/main/deploy/deploy.ps1) **OR** [ARM](../blob/main/deploy/resourcemanager/template.json)
 
 | **Bicep Template** | **Azure RBAC Roles** |
 |---|---|
-| [deployKusto.bicep](../deploy/bicep/deployKusto.bicep) | Microsoft.Kusto/clusters/read<br>Microsoft.Kusto/clusters/create<br>Microsoft.Kusto/clusters/databases/create |
-| [deployCosmos.bicep](../deploy/bicep/deployCosmos.bicep) | Microsoft.DocumentDB/databaseAccounts/create<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/create<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/create |
-| [deployFunction.bicep](../deploy/bicep/deployFunction.bicep) | Microsoft.DocumentDB/databaseAccounts/read<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read<br>Microsoft.EventHub/namespaces/read<br>Microsoft.KeyVault/vaults/read<br>Microsoft.KeyVault/vaults/secrets/read<br>Microsoft.Storage/storageAccounts/read<br>Microsoft.Web/sites/read<br>Microsoft.Authorization/roleAssignments/create<br>Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments/create<br>Microsoft.EventHub/namespaces/create<br>Microsoft.EventHub/namespaces/eventhubs/authorizationRules/action<br>Microsoft.EventHub/namespaces/eventhubs/authorizationRules/create<br>Microsoft.EventHub/namespaces/eventhubs/create<br>Microsoft.KeyVault/vaults/create<br>Microsoft.KeyVault/vaults/secrets/create<br>Microsoft.Storage/storageAccounts/action<br>Microsoft.Storage/storageAccounts/create<br>Microsoft.Storage/storageAccounts/queueServices/create<br>Microsoft.Storage/storageAccounts/queueServices/queues/create<br>Microsoft.Web/serverfarms/create<br>Microsoft.Web/sites/config/create<br>Microsoft.Web/sites/create |
+| [deployKusto.bicep](../blob/main/deploy/bicep/deployKusto.bicep) | Microsoft.Kusto/clusters/read<br>Microsoft.Kusto/clusters/create<br>Microsoft.Kusto/clusters/databases/create |
+| [deployCosmos.bicep](../blob/main/deploy/bicep/deployCosmos.bicep) | Microsoft.DocumentDB/databaseAccounts/create<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/create<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/create |
+| [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) | Microsoft.DocumentDB/databaseAccounts/read<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read<br>Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read<br>Microsoft.EventHub/namespaces/read<br>Microsoft.KeyVault/vaults/read<br>Microsoft.KeyVault/vaults/secrets/read<br>Microsoft.Storage/storageAccounts/read<br>Microsoft.Web/sites/read<br>Microsoft.Authorization/roleAssignments/create<br>Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments/create<br>Microsoft.EventHub/namespaces/create<br>Microsoft.EventHub/namespaces/eventhubs/authorizationRules/action<br>Microsoft.EventHub/namespaces/eventhubs/authorizationRules/create<br>Microsoft.EventHub/namespaces/eventhubs/create<br>Microsoft.KeyVault/vaults/create<br>Microsoft.KeyVault/vaults/secrets/create<br>Microsoft.Storage/storageAccounts/action<br>Microsoft.Storage/storageAccounts/create<br>Microsoft.Storage/storageAccounts/queueServices/create<br>Microsoft.Storage/storageAccounts/queueServices/queues/create<br>Microsoft.Web/serverfarms/create<br>Microsoft.Web/sites/config/create<br>Microsoft.Web/sites/create |
