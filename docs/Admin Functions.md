@@ -1,73 +1,69 @@
-# Admin Functions
-
-Add info here about how to disable, and notes that none are required post deployment if wanting to eliminate all HTTP Triggers
-
 Call Record Insights provides several HTTP Triggered functions solely for administrative purposes. 
 
 Each admin function requires the use of the master/host key for authentication.
 
 ---
 
-## GetCallRecordAdminFunction
+# GetCallRecordAdminFunction
 This admin function retrieves a raw call record from Graph
 
-### URL
+## URL
 `https://cridemo1-function.azurewebsites.net/api/callRecords/ca111dca-111d-ca11-1dca-11ca111dca11/contoso.com?code=<MASTER_KEY>`
 
-### Method
+## Method
 `GET`
 
 ---
 
-## AddSubscriptionOrRenewIfExpiredFunction
+# AddSubscriptionOrRenewIfExpiredFunction
 This admin function creates/renews the subscription to Graph
 
-### URL
+## URL
 `https://cridemo1-function.azurewebsites.net/api/subscription/contoso.com?code=<MASTER_KEY>`
 
-### Method
+## Method
 `POST`
 
 ---
 
-## ManuallyProcessCallIdsFunction
+# ManuallyProcessCallIdsFunction
 This admin function process a call record with a provided Call-Id.
 
-### URL
+## URL
 `https://cridemo1-function.azurewebsites.net/api/callRecords?code=<MASTER_KEY>`
 
-### Method
+## Method
 `POST`
 
-### Body
+## Body
 `["ca111dca-111d-ca11-1dca-11ca111dca11"]`
 
-### Content-Type
+## Content-Type
 `application/json`
 
 ---
 
-## GetCallRecordInsightsHealthFunction
+# GetCallRecordInsightsHealthFunction
 Gets the health state of each component
 
-### URL
+## URL
 `https://cridemo1-function.azurewebsites.net/api/health?code=<MASTER_KEY>`
 
-### Method
+## Method
 `GET`
 
 ---
 
-## GetSubscriptionIdFunction
+# GetSubscriptionIdFunction
 Gets the Azure subscription Id the deployment is in
 
-### URL
+## URL
 `https://cridemo1-function.azurewebsites.net/api/subscription/contoso.com?code=<MASTER_KEY>`
 
-### Method
+## Method
 `GET`
 
-### Result
+## Result
 ```json 
 {
     "id": "0ddba11c-a11a-b1ec-ab00-5eca55e77e1d",

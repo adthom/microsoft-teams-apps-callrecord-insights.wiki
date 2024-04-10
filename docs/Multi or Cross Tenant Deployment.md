@@ -1,5 +1,3 @@
-# Multi/Cross Tenant Deployment
-
 For the default (and most common) deployment, Call Record Insights is deployed to an Azure Subscription associated with the same Microsoft Entra ID Tenant that is being monitored.
 
 However, when that shared tenant context is not possible, it is possible to deploy Call Record Insights to work in either a Cross-Tenant or Multi-Tenant configuration.
@@ -14,8 +12,8 @@ Since the default deployment uses Managed Identity for all Microsoft Graph authe
 
 By using Microsoft Entra ID App authentication, we can authenticate against external tenants that have been properly configured and consented.
 
-## Create Microsoft Entra ID App Registration (In Deployed Tenant)
-### Create a New registration
+# Create Microsoft Entra ID App Registration (In Deployed Tenant)
+## Create a New registration
 
 <img src="./media/multi-tenant-create-application-1.png" style="width:75%; align:left" />
 
@@ -26,7 +24,7 @@ By using Microsoft Entra ID App authentication, we can authenticate against exte
 
 <img src="./media/multi-tenant-create-application-3.png" style="width:75%; align:left" />
 
-### Configure Microsoft Graph API Permissions
+## Configure Microsoft Graph API Permissions
 
 <img src="./media/multi-tenant-create-application-4.png" style="width:75%; align:left" />
 <img src="./media/multi-tenant-create-application-5.png" style="width:75%; align:left" />
@@ -34,7 +32,7 @@ By using Microsoft Entra ID App authentication, we can authenticate against exte
 <img src="./media/multi-tenant-create-application-7.png" style="width:75%; align:left" />
 <img src="./media/multi-tenant-create-application-8.png" style="width:75%; align:left" />
 
-### Grant admin consent (Optional)
+## Grant admin consent (Optional)
 
 > [!NOTE]
 > This is only necessary if the Microsoft Entra ID Tenant where Call Record Insights is deployed is being monitored
@@ -45,7 +43,7 @@ By using Microsoft Entra ID App authentication, we can authenticate against exte
 <img src="./media/multi-tenant-create-application-10.png" style="width:75%; align:left" />
 <img src="./media/multi-tenant-create-application-11.png" style="width:75%; align:left" />
 
-### Create Client Secret
+## Create Client Secret
 
 > [!NOTE]
 > Client Certificates can also be used
@@ -59,9 +57,9 @@ By using Microsoft Entra ID App authentication, we can authenticate against exte
 <img src="./media/multi-tenant-create-application-13.png" style="width:75%; align:left" />
 
 
-## Register Service Principal (In All Monitored Tenants)
+# Register Service Principal (In All Monitored Tenants)
 
-### Create New Service Principal for the newly created App Registration
+## Create New Service Principal for the newly created App Registration
 
 ```powershell
 $MultiTenantAppClientId = 'c0ffee60-0dde-cafc-0ffe-ebadcaffe14e' # This should be the Application (client) ID for the app registration
@@ -74,30 +72,30 @@ Write-Host "Go To https://portal.azure.com/#view/Microsoft_AAD_IAM/ManagedAppMen
 
 <img src="./media/multi-tenant-register-service-principal-1.png" style="width:75%; align:left" />
 
-### Grant consent for the new Service Principal
+## Grant consent for the new Service Principal
 
 <img src="./media/multi-tenant-grant-consent-1.png" style="width:75%; align:left" />
 
-#### Sign as a Global Administrator
+### Sign as a Global Administrator
 <img src="./media/multi-tenant-grant-consent-2.png" style="width:75%; align:left" />
 
-#### Verify the Application and Permissions are correct
+### Verify the Application and Permissions are correct
 <img src="./media/multi-tenant-grant-consent-3.png" style="width:75%; align:left" />
 
-#### After Accepting the Permissions requested
+### After Accepting the Permissions requested
 <img src="./media/multi-tenant-grant-consent-4.png" style="width:75%; align:left" />
 
-#### Refresh To Verify the permissions are consented
+### Refresh To Verify the permissions are consented
 <img src="./media/multi-tenant-grant-consent-5.png" style="width:75%; align:left" />
 
-## Update Call Record Insights Configuration
+# Update Call Record Insights Configuration
 
-### Ensure all monitored domains are present in the [Monitored Tenant List](./function-configuration-settings.md#graphsubscription__tenants).
+## Ensure all monitored domains are present in the [Monitored Tenant List](function-configuration-settings.md#graphsubscription__tenants).
 
 If a domain is not listed in this configuration, it **will not be monitored** even if consent has been granted
 
 If the local tenant is also monitored, be sure to include it in the configuration in addition to any external Tenants.
 
-### Enable Call Record Insights to use the [App Registration](#create-microsoft-entra-id-app-registration-in-deployed-tenant)
+## Enable Call Record Insights to use the [App Registration](#create-microsoft-entra-id-app-registration-in-deployed-tenant)
 
-This is done in the [Graph App Configuration](./function-configuration-settings.md#azuread), refer there for more information and example(s)
+This is done in the [Graph App Configuration](function-configuration-settings.md#azuread), refer there for more information and example(s)

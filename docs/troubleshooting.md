@@ -1,13 +1,11 @@
-# Troubleshooting
+# Deployment
 
-## Deployment
-
-### Error - No SPN for Graph Change Tracking
+## Error - No SPN for Graph Change Tracking
 The required Service Principal for the First Party Application 'Microsoft Graph Change Tracking' does not exist in the tenant where Call Record Insights is deployed
 
 [More Information](https://learn.microsoft.com/en-us/graph/change-notifications-delivery-event-hubs#what-if-the-microsoft-graph-change-tracking-application-is-missing)
 
-#### Resolution
+### Resolution
 Register the Service Principal for the First Party Application in the tenant where Call Record Insights is deployed
 
 *Example*:

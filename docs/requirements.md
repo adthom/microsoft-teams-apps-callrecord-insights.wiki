@@ -1,6 +1,4 @@
-# Requirements
-
-## Pre-Deployment Requirements
+# Pre-Deployment Requirements
 The Call Record Insights application requires the following steps to be completed before deploying.
 
 - Existing Azure Subscription to deploy to
@@ -8,13 +6,13 @@ The Call Record Insights application requires the following steps to be complete
   - See [Deployment Permissions](#deployment-permissions) for details.
 - Teams Enabled Users to generate call records
 
-## Deployment Client Requirements
+# Deployment Client Requirements
 If using [deploy.ps1](../blob/main/deploy/deploy.ps1), The workstation performing the deployment requires
 
 - PowerShell 7.2 (or greater) or Windows PowerShell 5.1
 - Azure Cli 2.56.0 or greater
 
-## Azure Service Requirements
+# Azure Service Requirements
 The following Azure Service components are required.
 
 They will be created automatically as part of the deployment, either via [PowerShell](../blob/main/deploy/deploy.ps1) or [ARM](../blob/main/deploy/resourcemanager/template.json))
@@ -29,11 +27,11 @@ They will be created automatically as part of the deployment, either via [PowerS
 
 *Example Resource Group (Post-Deployment):*
 
-![](./media/example-azure-resources.png)
+![](docs/media/example-azure-resources.png)
 
-## Permissions
+# Permissions
 
-### Runtime Permissions
+## Runtime Permissions
 
 | **Account Needing Permissions** | **Role** | **Minimum Required Scope** | **Automated Assignment Source** | **Reason For Requirement** |  |
 |---|---|---|---|---|---|
@@ -48,7 +46,7 @@ They will be created automatically as part of the deployment, either via [PowerS
 |  | CallRecords.Read.All | Microsoft Graph (Tenant) | [deploy.ps1](../blob/main/deploy/deploy.ps1) | Conﬁgure Subscription Retrieve Call Records | [<u>ref</u>](https://learn.microsoft.com/en-us/graph/permissions-reference#callrecordsreadall) |
 | Microsoft Graph Change Tracking Service Principal | Key Vault Secrets User | Graph Event Hub Connection String Secret | [deployFunction.bicep](../blob/main/deploy/bicep/deployFunction.bicep) | Read Event Hub connection string for event publishing | [<u>ref</u>](https://learn.microsoft.com/en-us/graph/change-notifications-delivery-event-hubs#receiving-notifications) |
 
-### Deployment Permissions
+## Deployment Permissions
 
 The recommendation is to grant all of these permissions to a single user account performing the deployment, and to use [deploy.ps1](../blob/main/deploy/deploy.ps1)
 
@@ -61,42 +59,42 @@ The recommendation is to grant all of these permissions to a single user account
 > - The step which failed will be noted as the last line before the error
 > - So long as the final run of the [deploy.ps1](../blob/main/deploy/deploy.ps1) script results in no errors, then the application will have deployed successfully
 
-#### Permissions Required for deploy.ps1
+### Permissions Required for deploy.ps1
 
 > [!Note]
 > All Commands tested using Azure Cli version 2.56.0
 
 Below is a break down of each underlying Azure Cli command which is used in the script. Each Command has the list of Possible Errors you may see if permissions are not set properly for the currently signed-in user.
 
-##### Command
+#### Command
 
 `az account show --query id`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to connect to subscription '$SubscriptionId'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - None
 
-###### Permissions
+##### Permissions
 
 - No additional permissions
 
-##### Command
+#### Command
 
 `az ad signed-in-user show --query userPrincipalName az ad signed-in-user show --query id`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to get identity of signed in user! Please ensure you are signed in and try again.`
 
-###### API Calls
+##### API Calls
 
 - GET https://graph.microsoft.com/v1.0/me
 
-###### Permissions
+##### Permissions
 
 - Microsoft Graph Scopes ([ref](https://learn.microsoft.com/en-us/graph/api/user-get#permissions))
   - User.Read
@@ -113,38 +111,38 @@ Below is a break down of each underlying Azure Cli command which is used in the 
   - **OR**
   - Directory.ReadWrite.All
 
-##### Command
+#### Command
 
 `az account show --query tenantId`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to get tenant id for subscription '$SubscriptionId'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - None
 
-###### Permissions
+##### Permissions
 
 - Must Be User in Tenant associated with Subscription
 - No additional permissions
 
-##### Command
+#### Command
 
 `az ad sp list --spn $APP_ID --query "[].id"`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to get the SPN object id for the Microsoft Graph Change Tracking app. Please ensure you have access to the tenant and try again.`
 
 - `Failed to get the SPN object id for Microsoft Graph. Please ensure you have access to the tenant and try again.`
 
-###### API Calls
+##### API Calls
 
 - GET https://graph.microsoft.com/v1.0/servicePrincipals?$filter=servicePrincipalNames/any(c:c/id+eq+'$APP_ID')
 
-###### Permissions
+##### Permissions
 
 - Microsoft Graph Scopes ([ref](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list#permissions))
   - Application.Read.All
@@ -155,55 +153,55 @@ Below is a break down of each underlying Azure Cli command which is used in the 
   - **OR**
   - Directory.ReadWrite.All
 
-##### Command
+#### Command
 
 `az group show --name $RESOURCE_GROUP`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to create resource group '$ResourceGroupName' in location '$Location'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - GET https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourcegroups/$RESOURCE_GROUP?api-version=2022-09-01
 
-###### Permissions
+##### Permissions
 
 - Azure RBAC Roles
   - Microsoft.Resources/subscriptions/resourceGroups/read
 
-##### Command
+#### Command
 
 `az group create --name $RESOURCE_GROUP --location $LOCATION`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to create resource group '$ResourceGroupName' in location '$Location'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - PUT https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourcegroups/$RESOURCE_GROUP?api-version=2022-09-01
 
-###### Permissions
+##### Permissions
 
 - Azure RBAC Roles
   - Microsoft.Resources/subscriptions/resourceGroups/read
   - **AND**
   - Microsoft.Resources/subscriptions/resourceGroups/write
 
-##### Command
+#### Command
 
 `az rest --method get --url "https://graph.microsoft.com/v1.0/servicePrincipals/$SPN_ID/appRoleAssignments"`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to add app role '$perm' to Service Principal '$appPrincipalprincipalId'. Please ensure you have access to the tenant and try again.`
 
-###### API Calls
+##### API Calls
 
 - GET https://graph.microsoft.com/v1.0/servicePrincipals/$SPN_ID/appRoleAssignments
 
-###### Permissions
+##### Permissions
 
 - Microsoft Graph Scopes ([ref](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list-approleassignments#permissions))
   - Application.Read.All
@@ -214,19 +212,19 @@ Below is a break down of each underlying Azure Cli command which is used in the 
   - **OR**
   - Directory.ReadWrite.All
 
-##### Command
+#### Command
 
 `az rest --method post --url "https://graph.microsoft.com/v1.0/servicePrincipals/$SPN_ID/appRoleAssignments" --body "$body"`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to add app role '$perm' to Service Principal '$appPrincipalprincipalId'. Please ensure you have access to the tenant and try again.`
 
-###### API Calls
+##### API Calls
 
 - POST https://graph.microsoft.com/v1.0/servicePrincipals/$SPN_ID/appRoleAssignments
 
-###### Permissions
+##### Permissions
 
 - Microsoft Graph Scopes ([ref](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignments#permissions))
   - AppRoleAssignment.ReadWrite.All
@@ -235,21 +233,21 @@ Below is a break down of each underlying Azure Cli command which is used in the 
   - **OR**
   - Directory.Read.All
 
-##### Command
+#### Command
 
 `az webapp log deployment show --resource-group $RESOURCE_GROUP --name $FUNCTION_APP`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to get deployment logs for function app '$functionName'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - GET https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.Web/sites/$FUNCTION_APP?api-version=2023-01-01
 - GET https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.Web/sites/$FUNCTION_APP/basicPublishingCredentialsPolicies/scm?api-version=2023-01-01
 - POST https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.Web/sites/$FUNCTION_APP/config/publishingcredentials/list?api-version=2023-01-01
 
-###### Permissions
+##### Permissions
 
 - Azure RBAC Roles
   - Microsoft.Web/sites/Read
@@ -258,76 +256,76 @@ Below is a break down of each underlying Azure Cli command which is used in the 
   - **AND**
   - Microsoft.Web/sites/config/list/Action
 
-##### Command
+#### Command
 
 `az functionapp keys list --resource-group $RESOURCE_GROUP --name $FUNCTION_APP --query masterKey`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to get master key for function app '$functionName'.`
 
-###### API Calls
+##### API Calls
 
 - POST https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.Web/sites/$FUNCTION_APP/host/default/listkeys?api-version=2023-01-01
 
-###### Permissions
+##### Permissions
 
 - Azure RBAC Roles
   - Microsoft.Web/sites/host/listkeys/action
 
-##### Command
+#### Command
 
 `az deployment group show --resource-group $RESOURCE_GROUP --name $DEPLOYMENT_NAME --query properties`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Could not get $DeploymentType deployment in resource group '$ResourceGroupName'. Please ensure you have access to the subscription and try again.`
 - `Failed to create $DeploymentType in resource group '$ResourceGroupName'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - GET https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourcegroups/$RESOURCE_GROUP/providers/Microsoft.Resources/deployments/$DEPLOYMENT_NAME?api-version=2022-09-01
 
-###### Permissions
+##### Permissions
 
 - Azure RBAC Roles
   - Microsoft.Resources/deployments/read
 
-##### Command
+#### Command
 
 `az deployment group create --resource-group $RESOURCE_GROUP --name $DEPLOYMENT_NAME --mode Incremental --template-file $TemplateFile --no-prompt true --no-wait --query properties --parameters ...`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to create $DeploymentType in resource group '$ResourceGroupName'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - POST https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourcegroups/$RESOURCE_GROUP/providers/Microsoft.Resources/deployments/$DEPLOYMENT_NAME?api-version=2022-09-01
 
-###### Permissions
+##### Permissions
 
 - Azure RBAC Roles
   - Microsoft.Resources/deployments/write
 
-##### Command
+#### Command
 
 `az deployment operation group list --resource-group $RESOURCE_GROUP --name $DEPLOYMENT_NAME --query "[].{provisioningState:properties.provisioningState,targetResource:properties.targetResource.id,statusMessage:properties.statusMessage.error.message}"`
 
-###### Possible Errors
+##### Possible Errors
 
 - `Failed to create $DeploymentType in resource group '$ResourceGroupName'. Please ensure you have access to the subscription and try again.`
 
-###### API Calls
+##### API Calls
 
 - GET https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourcegroups/$RESOURCE_GROUP/providers/Microsoft.Resources/deployments/$DEPLOYMENT_NAME/operations?api-version=2022-09-01
 
-###### Permissions
+##### Permissions
 
 - Azure RBAC Roles
   - Microsoft.Resources/deployments/operations/read
 
-#### Permissions for Resource Deployment
+### Permissions for Resource Deployment
 
 > [!Note]
 > Each role requires at least resource group level scoped assignment
