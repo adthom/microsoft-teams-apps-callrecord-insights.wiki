@@ -8,19 +8,19 @@ Follow the steps below to deploy the application:
 > [!WARNING]
 > This step is required if you want to make any customizations to the solution being deployed
   
-![](./media/github-fork.png)
+![](media/github-fork.png)
 
 ### Download the zip file containing the source and deployment scripts
 
 > [!NOTE]
 > If you performed the [step above](#fork-repo-optional), this should be done from your new repository
 
-![](./media/github-download-code.png)
+![](media/github-download-code.png)
 
 ### Unblock the zip file
 This is required to prevent issues with script ps1 script executions.
 
-![](./media/unblock-file.png)
+![](media/unblock-file.png)
 
 ### Extract the zip file
 The deployment script(s) will be executed from this directory. Make note of where this was stored.
