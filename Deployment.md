@@ -14,12 +14,12 @@ Follow the steps below to deploy the application:
 > [!NOTE]
 > If you performed the [step above](#fork-repo-optional), this should be done from your new repository
 
-![](docs/media/github-download-code.png)
+![](media/github-download-code.png)
 
 ## Unblock the zip file
 This is required to prevent issues with script ps1 script executions.
 
-![](docs/media/unblock-file.png)
+![](media/unblock-file.png)
 
 ## Extract the zip file
 The deployment script(s) will be executed from this directory. Make note of where this was stored.
@@ -141,7 +141,7 @@ If the output of `$HealthState` is healthy, then you will receive the following 
 ## Deployment Health Details
 `$HealthState` is the variable which will contain details regarding the health state of the deployment
 
-![](docs/media/deploy-ps1-health-state.png)
+![](media/deploy-ps1-health-state.png)
 
 ### healthy
 This indicates if the deployment is overall healthy or unhealthy.
@@ -166,8 +166,8 @@ Lists all services above that were found to be unhealthy.
 From portal.azure.com, 
 Navigate to Resource Group -> Kusto Cluster -> Databases -> Database -> CosmosDB
 
-![](docs/media/data-explorer-portal-database.png)
-![](docs/media/data-explorer-portal-data-connections.png)
+![](media/data-explorer-portal-database.png)
+![](media/data-explorer-portal-data-connections.png)
 
 ## Check Subscription Status in Graph
-![](docs/media/graph-explorer-list-subscriptions.png)
+![](media/graph-explorer-list-subscriptions.png)
