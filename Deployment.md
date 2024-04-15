@@ -7,7 +7,7 @@ Follow the steps below to deploy the application:
 > [!WARNING]
 > This step is required if you want to make any customizations to the solution being deployed
   
-![](docs/media/github-fork.png)
+![](media/github-fork.png)
 
 ## Download the zip file containing the source and deployment scripts
 
