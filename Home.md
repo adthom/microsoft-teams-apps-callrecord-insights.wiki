@@ -10,7 +10,7 @@ Welcome to the microsoft-teams-apps-callrecord-insights wiki!
 
 1. [Admin Functions](Admin%20Functions)
 
-1. [CosmosDB, Kusto Functions, Views and Queries](CosmosDB,%20Kusto%20Functions,%20Views%20and%20Queries)
+1. [[CosmosDB, Kusto Functions, Views and Queries|CosmosDB,-Kusto-Functions,-Views-and-Queries]]
 
 1. [Configuration Settings](Configuration%20Settings)
 
