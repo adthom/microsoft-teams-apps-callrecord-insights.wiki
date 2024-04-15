@@ -15,22 +15,22 @@ By using Microsoft Entra ID App authentication, we can authenticate against exte
 # Create Microsoft Entra ID App Registration (In Deployed Tenant)
 ## Create a New registration
 
-<img src="./media/multi-tenant-create-application-1.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-1.png" style="width:75%; align:left" />
 
 > [!Note]
 > Be sure to select *Accounts in any organizational directory (Any Microsoft Entra ID - Multitenant)*
 
-<img src="./media/multi-tenant-create-application-2.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-2.png" style="width:75%; align:left" />
 
-<img src="./media/multi-tenant-create-application-3.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-3.png" style="width:75%; align:left" />
 
 ## Configure Microsoft Graph API Permissions
 
-<img src="./media/multi-tenant-create-application-4.png" style="width:75%; align:left" />
-<img src="./media/multi-tenant-create-application-5.png" style="width:75%; align:left" />
-<img src="./media/multi-tenant-create-application-6.png" style="width:75%; align:left" />
-<img src="./media/multi-tenant-create-application-7.png" style="width:75%; align:left" />
-<img src="./media/multi-tenant-create-application-8.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-4.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-5.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-6.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-7.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-8.png" style="width:75%; align:left" />
 
 ## Grant admin consent (Optional)
 
@@ -39,9 +39,9 @@ By using Microsoft Entra ID App authentication, we can authenticate against exte
 > 
 > This is unneeded if Call Records for this tenant are unwanted
 
-<img src="./media/multi-tenant-create-application-9.png" style="width:75%; align:left" />
-<img src="./media/multi-tenant-create-application-10.png" style="width:75%; align:left" />
-<img src="./media/multi-tenant-create-application-11.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-9.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-10.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-11.png" style="width:75%; align:left" />
 
 ## Create Client Secret
 
@@ -53,8 +53,8 @@ By using Microsoft Entra ID App authentication, we can authenticate against exte
 > [!NOTE]
 > If this Secret or Certificate Expires or is revoked, Call Record Insights will no longer be able to monitor Call Records until renewed.
 
-<img src="./media/multi-tenant-create-application-12.png" style="width:75%; align:left" />
-<img src="./media/multi-tenant-create-application-13.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-12.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-create-application-13.png" style="width:75%; align:left" />
 
 
 # Register Service Principal (In All Monitored Tenants)
@@ -70,23 +70,23 @@ $NewSPN = New-MgServicePrincipal -AppId $MultiTenantAppClientId
 Write-Host "Go To https://portal.azure.com/#view/Microsoft_AAD_IAM/ManagedAppMenuBlade/~/Permissions/objectId/$($NewSPN.Id)/appId/$MultiTenantAppClientId to grant consent to the application for your tenant."
 ```
 
-<img src="./media/multi-tenant-register-service-principal-1.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-register-service-principal-1.png" style="width:75%; align:left" />
 
 ## Grant consent for the new Service Principal
 
-<img src="./media/multi-tenant-grant-consent-1.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-grant-consent-1.png" style="width:75%; align:left" />
 
 ### Sign as a Global Administrator
-<img src="./media/multi-tenant-grant-consent-2.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-grant-consent-2.png" style="width:75%; align:left" />
 
 ### Verify the Application and Permissions are correct
-<img src="./media/multi-tenant-grant-consent-3.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-grant-consent-3.png" style="width:75%; align:left" />
 
 ### After Accepting the Permissions requested
-<img src="./media/multi-tenant-grant-consent-4.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-grant-consent-4.png" style="width:75%; align:left" />
 
 ### Refresh To Verify the permissions are consented
-<img src="./media/multi-tenant-grant-consent-5.png" style="width:75%; align:left" />
+<img src="docs/media/multi-tenant-grant-consent-5.png" style="width:75%; align:left" />
 
 # Update Call Record Insights Configuration
 
