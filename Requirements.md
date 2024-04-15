@@ -27,7 +27,7 @@ They will be created automatically as part of the deployment, either via [PowerS
 
 *Example Resource Group (Post-Deployment):*
 
-![](docs/media/example-azure-resources.png)
+![](media/example-azure-resources.png)
 
 # Permissions
 
